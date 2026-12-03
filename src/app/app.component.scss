@@ -60,3 +60,23 @@ ion-split-pane {
   --side-min-width: 260px;
   --side-max-width: 300px;
 }
+
+.estado-red {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  min-height: 32px;
+  z-index: 99999;
+  background-color: #198754;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.estado-red.sin-conexion {
+  background-color: #dc3545;
+}

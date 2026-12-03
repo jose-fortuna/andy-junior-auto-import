@@ -22,4 +22,8 @@ export const routes: Routes = [
     path: 'repuestos',
     loadComponent: () => import('./repuestos/repuestos.page').then((m) => m.RepuestosPage),
   },
+  {
+    path: 'modo_offline',
+    loadComponent: () => import('./modo-offline/modo-offline.page').then((m) => m.ModoOfflinePage),
+  },
 ];

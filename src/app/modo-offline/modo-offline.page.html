@@ -1,0 +1,135 @@
+
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Modo Offline</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Estado de conexión -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Estado de conexión</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-badge [color]="enLinea ? 'success' : 'danger'">
+        {{ enLinea ? 'En línea' : 'Sin conexión' }}
+      </ion-badge>
+
+      <p>
+        {{ enLinea
+          ? 'Puedes registrar solicitudes normalmente.'
+          : 'No tienes Internet. Tus solicitudes se guardarán en el dispositivo.' }}
+      </p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Formulario de solicitudes -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nueva solicitud de repuestos</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Nombre del cliente</ion-label>
+        <ion-input
+          [(ngModel)]="nombre"
+          placeholder="Escribe el nombre">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Teléfono</ion-label>
+        <ion-input
+          [(ngModel)]="telefono"
+          type="tel"
+          placeholder="Ejemplo: 8095551234">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Repuesto solicitado</ion-label>
+        <ion-input
+          [(ngModel)]="repuesto"
+          placeholder="Ejemplo: Motor Toyota Corolla">
+        </ion-input>
+      </ion-item>
+
+      <ion-button
+        expand="block"
+        color="danger"
+        class="ion-margin-top"
+        (click)="guardar()">
+
+        <ion-icon name="save-outline" slot="start"></ion-icon>
+        Guardar solicitud
+
+      </ion-button>
+
+      <p *ngIf="mensaje">
+        {{ mensaje }}
+      </p>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Solicitudes almacenadas -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Solicitudes guardadas</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <p *ngIf="solicitudes.length === 0">
+        Todavía no hay solicitudes guardadas.
+      </p>
+
+      <ion-list *ngIf="solicitudes.length > 0">
+
+        <ion-item *ngFor="let solicitud of solicitudes">
+
+          <ion-label>
+            <h2>{{ solicitud.nombre }}</h2>
+
+            <p>Teléfono: {{ solicitud.telefono }}</p>
+
+            <p>Repuesto: {{ solicitud.repuesto }}</p>
+
+            <p>Fecha: {{ solicitud.fecha | date:'short' }}</p>
+
+            <ion-badge
+              [color]="solicitud.sincronizado ? 'success' : 'warning'">
+
+              {{ solicitud.sincronizado
+                ? 'Procesada localmente'
+                : 'Pendiente de procesamiento' }}
+
+            </ion-badge>
+
+          </ion-label>
+
+        </ion-item>
+
+      </ion-list>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="danger"
+        class="ion-margin-top"
+        (click)="sincronizar()">
+
+        <ion-icon name="refresh-outline" slot="start"></ion-icon>
+        Revisar sincronización
+
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
