@@ -26,4 +26,9 @@ export const routes: Routes = [
     path: 'modo_offline',
     loadComponent: () => import('./modo-offline/modo-offline.page').then((m) => m.ModoOfflinePage),
   },
+  {
+    path: 'conectividad-bluetooth',
+    loadComponent: () =>
+      import('./conectividad-bluetooth/conectividad-bluetooth.page').then((m) => m.ConectividadBluetoothPage),
+  },
 ];

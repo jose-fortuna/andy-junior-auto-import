@@ -1,0 +1,118 @@
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Conectividad Bluetooth</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="bluetooth-container">
+
+    <div class="bluetooth-icon">
+      <ion-icon name="bluetooth-outline"></ion-icon>
+    </div>
+
+    <h2>Conexión Bluetooth LE</h2>
+
+    <p class="descripcion">
+      Busca dispositivos cercanos y conéctalos de forma inalámbrica.
+    </p>
+
+    <ion-card>
+      <ion-card-content>
+
+        <h3>Estado de conexión</h3>
+
+        <ion-badge [color]="conectado ? 'success' : 'medium'">
+          {{ conectado ? 'Conectado' : 'Desconectado' }}
+        </ion-badge>
+
+        <p class="mensaje">{{ mensaje }}</p>
+
+        <p *ngIf="dispositivoSeleccionado">
+          Dispositivo: <strong>{{ dispositivoSeleccionado.name }}</strong>
+        </p>
+
+      </ion-card-content>
+    </ion-card>
+
+    <ion-button
+      expand="block"
+      color="danger"
+      (click)="inicializarBluetooth()"
+      [disabled]="inicializado">
+      <ion-icon name="power-outline" slot="start"></ion-icon>
+      Inicializar Bluetooth
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="warning"
+      (click)="buscarDispositivos()"
+      [disabled]="escaneando || conectado">
+      <ion-icon name="search-outline" slot="start"></ion-icon>
+      Buscar dispositivos
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="medium"
+      fill="outline"
+      (click)="detenerBusqueda()"
+      [disabled]="!escaneando">
+      Detener búsqueda
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      color="danger"
+      fill="outline"
+      (click)="desconectar()"
+      [disabled]="!conectado">
+      <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+      Desconectar
+    </ion-button>
+
+    <div class="lista-dispositivos">
+
+      <h3>Dispositivos encontrados</h3>
+
+      <ion-card *ngIf="dispositivos.length === 0">
+        <ion-card-content>
+          No hay dispositivos encontrados. Presiona «Buscar dispositivos».
+        </ion-card-content>
+      </ion-card>
+
+      <ion-card *ngFor="let dispositivo of dispositivos">
+
+        <ion-card-content>
+
+          <div class="dispositivo-info">
+            <ion-icon name="bluetooth-outline"></ion-icon>
+
+            <div>
+              <strong>{{ dispositivo.name }}</strong>
+              <p>ID: {{ dispositivo.deviceId }}</p>
+              <p *ngIf="dispositivo.rssi !== undefined">
+                Señal: {{ dispositivo.rssi }} dBm
+              </p>
+            </div>
+          </div>
+
+          <ion-button
+            expand="block"
+            color="danger"
+            (click)="conectar(dispositivo)"
+            [disabled]="conectado">
+            Conectar
+          </ion-button>
+
+        </ion-card-content>
+
+      </ion-card>
+
+    </div>
+
+  </div>
+
+</ion-content>
