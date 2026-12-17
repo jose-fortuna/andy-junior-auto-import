@@ -1,0 +1,233 @@
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.ubicacion-container {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  background: #f5f5f5;
+  min-height: 100%;
+}
+
+.encabezado {
+  text-align: center;
+  padding: 12px 5px 18px;
+
+  h2 {
+    color: #d62828;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 5px 0;
+  }
+
+  p {
+    color: #666;
+    font-size: 14px;
+    margin: 5px 0;
+  }
+}
+
+.seccion {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  h3 {
+    color: #d62828;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    border-bottom: 2px solid #fcbf49;
+    padding-bottom: 8px;
+  }
+
+  p {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.estado-gps {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 12px 0;
+  color: #333;
+}
+
+.indicador {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fcbf49;
+  flex-shrink: 0;
+}
+
+.mensaje-error {
+  background: #ffe5e5;
+  color: #b00020 !important;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.dato {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eeeeee;
+  font-size: 14px;
+
+  span {
+    color: #555;
+  }
+
+  strong {
+    color: #222;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* MAPA LEAFLET Y OPENSTREETMAP */
+#mapa-ubicacion {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  height: 350px !important;
+  min-height: 350px !important;
+  max-height: 450px;
+  border-radius: 10px;
+  overflow: hidden;
+  z-index: 1;
+  background-color: #e5e5e5;
+  box-sizing: border-box;
+}
+
+/* Elementos internos generados por Leaflet */
+#mapa-ubicacion .leaflet-pane,
+#mapa-ubicacion .leaflet-tile-pane,
+#mapa-ubicacion .leaflet-overlay-pane,
+#mapa-ubicacion .leaflet-marker-pane {
+  position: absolute;
+}
+
+#mapa-ubicacion .leaflet-container {
+  width: 100%;
+  height: 100%;
+}
+
+#mapa-ubicacion .leaflet-control-zoom {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#mapa-ubicacion .leaflet-control-attribution {
+  font-size: 10px;
+}
+
+.ayuda {
+  font-size: 12px !important;
+  color: #777 !important;
+  margin-bottom: 0;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 15px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.btn-principal {
+  background: #d62828;
+  color: #ffffff;
+}
+
+.btn-secundario {
+  background: #fcbf49;
+  color: #222;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+
+  button {
+    flex: 1;
+  }
+}
+
+.estado-rastreo {
+  text-align: center;
+  font-weight: 700;
+  color: #d62828 !important;
+  margin-bottom: 0;
+}
+
+.seccion label {
+  display: block;
+  color: #444;
+  font-size: 13px;
+  margin: 12px 0 6px;
+}
+
+.seccion input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  background: #fff;
+  color: #222;
+}
+
+.resultado-geocerca {
+  background: #fff8e5;
+  border-left: 4px solid #fcbf49;
+  padding: 10px;
+  border-radius: 7px;
+  margin-top: 14px;
+
+  p {
+    margin: 6px 0;
+  }
+}
+
+.dentro {
+  color: #16803c;
+  font-weight: 800;
+}
+
+.fuera {
+  color: #d62828;
+  font-weight: 800;
+}
+
+.datos-sensor {
+  margin-top: 12px;
+  padding: 8px;
+  background: #fff8e5;
+  border-radius: 8px;
+}

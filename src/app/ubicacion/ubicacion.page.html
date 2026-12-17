@@ -1,0 +1,189 @@
+
+<ion-header>
+  <ion-toolbar color="danger">
+    <ion-title>Ubicación y Sensores</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="ubicacion-container">
+
+    <div class="encabezado">
+      <h2>Andy Junior Auto Import</h2>
+      <p>Servicios de localización y sensores</p>
+    </div>
+
+    <!-- ESTADO GPS -->
+    <div class="seccion">
+      <h3>Estado de ubicación</h3>
+
+      <div class="estado-gps">
+        <span class="indicador"></span>
+        <strong>{{ estadoGPS }}</strong>
+      </div>
+
+      <p class="mensaje-error" *ngIf="mensajeError">
+        {{ mensajeError }}
+      </p>
+
+      <button class="btn-principal" (click)="obtenerUbicacion()">
+        Obtener mi ubicación
+      </button>
+    </div>
+
+    <!-- COORDENADAS -->
+    <div class="seccion">
+      <h3>Coordenadas GPS</h3>
+
+      <div class="dato">
+        <span>Latitud:</span>
+        <strong>{{ latitud !== null ? latitud : 'No disponible' }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Longitud:</span>
+        <strong>{{ longitud !== null ? longitud : 'No disponible' }}</strong>
+      </div>
+
+      <div class="dato">
+        <span>Precisión:</span>
+        <strong>
+          {{ precision !== null ? (precision + ' metros') : 'No disponible' }}
+        </strong>
+      </div>
+    </div>
+
+    <!-- MAPA -->
+    <div class="seccion">
+      <h3>Mi ubicación en el mapa</h3>
+
+      <div #map id="mapa-ubicacion"></div>
+
+      <p class="ayuda">
+        Mapa interactivo de OpenStreetMap.
+      </p>
+    </div>
+
+    <!-- RASTREO CONTINUO -->
+    <div class="seccion">
+      <h3>Rastreo continuo</h3>
+
+      <p>
+        Permite actualizar tu ubicación mientras te desplazas.
+      </p>
+
+      <div class="botones">
+        <button
+          class="btn-principal"
+          (click)="iniciarRastreo()"
+          [disabled]="rastreando">
+          Iniciar rastreo
+        </button>
+
+        <button
+          class="btn-secundario"
+          (click)="detenerRastreo()"
+          [disabled]="!rastreando">
+          Detener rastreo
+        </button>
+      </div>
+
+      <p class="estado-rastreo">
+        {{ rastreando ? 'Rastreo en funcionamiento' : 'Rastreo detenido' }}
+      </p>
+    </div>
+
+    <!-- GEOFENCING -->
+    <div class="seccion">
+      <h3>Geofencing (Zona de seguridad)</h3>
+
+      <p>
+        Establece tu ubicación actual como punto de referencia
+        y comprueba si permaneces dentro del radio seleccionado.
+      </p>
+
+      <label for="radio">Radio de geocerca (metros)</label>
+
+      <input
+        id="radio"
+        type="number"
+        min="50"
+        max="5000"
+        step="50"
+        [(ngModel)]="radioGeocerca">
+
+      <button
+        class="btn-principal"
+        (click)="establecerGeocerca()">
+        Establecer zona de seguridad
+      </button>
+
+      <div class="resultado-geocerca" *ngIf="latitudGeocerca !== null">
+        <p>
+          <strong>Distancia:</strong>
+          {{ distanciaGeocerca !== null
+            ? (distanciaGeocerca | number:'1.1-2') + ' metros'
+            : 'Calculando...' }}
+        </p>
+
+        <p>
+          <strong>Estado:</strong>
+          <span [class.dentro]="dentroGeocerca"
+                [class.fuera]="!dentroGeocerca">
+            {{ dentroGeocerca ? 'Dentro de la zona' : 'Fuera de la zona' }}
+          </span>
+        </p>
+
+        <p>Radio establecido: {{ radioGeocerca }} metros</p>
+      </div>
+    </div>
+
+    <!-- ACELERÓMETRO -->
+    <div class="seccion">
+      <h3>Sensor acelerómetro</h3>
+
+      <p>
+        Permite observar los movimientos del dispositivo
+        mediante los ejes X, Y y Z.
+      </p>
+
+      <button
+        class="btn-principal"
+        (click)="iniciarSensor()"
+        [disabled]="sensorActivo">
+        Activar acelerómetro
+      </button>
+
+      <button
+        class="btn-secundario"
+        (click)="detenerSensor()"
+        [disabled]="!sensorActivo">
+        Detener acelerómetro
+      </button>
+
+      <div class="datos-sensor">
+        <div class="dato">
+          <span>Eje X:</span>
+          <strong>{{ sensorX | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="dato">
+          <span>Eje Y:</span>
+          <strong>{{ sensorY | number:'1.2-2' }}</strong>
+        </div>
+
+        <div class="dato">
+          <span>Eje Z:</span>
+          <strong>{{ sensorZ | number:'1.2-2' }}</strong>
+        </div>
+      </div>
+
+      <p class="estado-rastreo">
+        {{ sensorActivo ? 'Sensor activo' : 'Sensor detenido' }}
+      </p>
+    </div>
+
+  </div>
+
+</ion-content>

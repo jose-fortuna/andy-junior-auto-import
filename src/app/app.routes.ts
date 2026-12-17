@@ -31,4 +31,8 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./conectividad-bluetooth/conectividad-bluetooth.page').then((m) => m.ConectividadBluetoothPage),
   },
+  {
+    path: 'ubicacion',
+    loadComponent: () => import('./ubicacion/ubicacion.page').then((m) => m.UbicacionPage),
+  },
 ];

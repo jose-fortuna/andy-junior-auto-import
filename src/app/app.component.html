@@ -6,7 +6,7 @@
     class="estado-red"
     [class.sin-conexion]="!enLinea">
 
-    {{ enLinea ? 'En linea' : 'Sin conexion' }}
+    {{ enLinea ? 'En línea' : 'Sin conexión' }}
 
   </div>
 
@@ -66,6 +66,12 @@
             <ion-item routerLink="/conectividad-bluetooth" button>
               <ion-icon name="bluetooth-outline" slot="start"></ion-icon>
               <ion-label>Conectividad Bluetooth</ion-label>
+            </ion-item>
+
+            <!-- Ubicación y sensores -->
+            <ion-item routerLink="/ubicacion" button>
+              <ion-icon name="location-outline" slot="start"></ion-icon>
+              <ion-label>Ubicación y Sensores</ion-label>
             </ion-item>
 
           </ion-menu-toggle>
